@@ -1,0 +1,49 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 6 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 785 >>
+stream
+0.14 0.25 0.55 RG 3 w 30 30 535 782 re S
+BT /F2 22 Tf 0.14 0.25 0.55 rg 60 760 Td (Example General Insurance \(SAMPLE\)) Tj ET
+BT /F2 30 Tf 0 g 60 700 Td (MOTOR POLICY SCHEDULE) Tj ET
+BT /F1 16 Tf 0.2 g 60 630 Td (Policyholder) Tj ET
+BT /F2 16 Tf 0 g 260 630 Td (Aarav Nair) Tj ET
+BT /F1 16 Tf 0.2 g 60 586 Td (Policy No) Tj ET
+BT /F2 16 Tf 0 g 260 586 Td (POL/SMP/2026/771204) Tj ET
+BT /F1 16 Tf 0.2 g 60 542 Td (Vehicle) Tj ET
+BT /F2 16 Tf 0 g 260 542 Td (MH 31 AB 2026) Tj ET
+BT /F1 16 Tf 0.2 g 60 498 Td (Date of Issue) Tj ET
+BT /F2 16 Tf 0 g 260 498 Td (15 Feb 2026) Tj ET
+BT /F1 16 Tf 0.2 g 60 454 Td (Valid until) Tj ET
+BT /F2 16 Tf 0 g 260 454 Td (14 Feb 2029) Tj ET
+BT /F1 11 Tf 0.4 g 60 70 Td (SAMPLE DOCUMENT - made up for software testing - not valid for any purpose) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000185 00000 n 
+0000000321 00000 n 
+0000001157 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1232
+%%EOF
