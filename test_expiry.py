@@ -3,13 +3,15 @@
 Run:  python -m unittest test_expiry -v
 """
 import unittest
+import re
+import expiry
 
 from datetime import date, timedelta
+from unittest import mock
 
 from expiry import (
-    FAR_FUTURE_DAYS, MIN_SCORE, Candidate, analyse, find_expiry, has_expiry_date,
+    FAR_FUTURE_DAYS, MIN_SCORE, Candidate, analyse, score_label, make_date, find_expiry, has_expiry_date, find_dates
 )
-
 
 class FindExpiryTests(unittest.TestCase):
     def expiry(self, text):
@@ -369,6 +371,55 @@ class AnalyseTests(unittest.TestCase):
             c = analyse(text, TODAY).candidates[0]
             self.assertEqual(Candidate.from_dict(c.to_dict()), c)
 
+class YearLimitTests(unittest.TestCase):
+    def test_the_first_allowed_year_is_accepted(self):
+        self.assertEqual(make_date(2000, 1, 1), date(2000, 1, 1))
+    def test_the_last_allowed_year_is_accepted(self):
+        self.assertEqual(make_date(2100, 1, 1), date(2100, 1, 1))        
+
+class ScoreLabelTests(unittest.TestCase):
+    def test_neutral_label_returns_zero(self):
+        self.assertEqual(score_label("lot number"), 0)
+
+    def test_negative_label_returns_minus_four(self):
+        self.assertEqual(score_label("issued"), -4)
+
+class FindDatesTest(unittest.TestCase):
+    #For
+    def test_overlapping_match_from_later_pattern_is_ignored(self):
+        line = "due 2024-03-15"
+        full_date = date(2024, 3, 15)
+        patterns = [
+            (re.compile(r"\d{4}-\d{2}-\d{2}"), lambda m: full_date),
+            (re.compile(r"\d{2}-\d{2}"), lambda m: date(2024, 3, 1)),
+        ]
+        with mock.patch.object(expiry, "PATTERNS", patterns):
+            result = expiry.find_dates(line)
+        self.assertEqual(result, [(4, 14, full_date)])
+    
+    def test_adjacent_matches_are_not_treated_as_overlapping(self):
+        line = "20242025"
+        patterns = [
+            (re.compile(r"\d{4}"), lambda m: date(int(m.group()), 1, 1)),
+        ]
+        with mock.patch.object(expiry, "PATTERNS", patterns):
+            result = expiry.find_dates(line)
+        self.assertEqual(
+            result,
+            [(0, 4, date(2024, 1, 1)), (4, 8, date(2025, 1, 1))],
+        )
+    def test_match_ending_where_an_earlier_found_match_starts_is_kept(self):
+        line = "20242025"
+        patterns = [
+            (re.compile(r"2025"), lambda m: date(2025, 1, 1)),
+            (re.compile(r"2024"), lambda m: date(2024, 1, 1)),
+        ]
+        with mock.patch.object(expiry, "PATTERNS", patterns):
+            result = expiry.find_dates(line)
+        self.assertEqual(
+            result,
+            [(0, 4, date(2024, 1, 1)), (4, 8, date(2025, 1, 1))],
+        )
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
